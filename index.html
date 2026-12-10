@@ -29,6 +29,20 @@ button{font:inherit;color:inherit;cursor:pointer}.shell{max-width:1120px;margin:
 @media(max-width:700px){.catalog-tools{grid-template-columns:1fr}.catalog-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:430px){.catalog-grid{grid-template-columns:1fr}}
 
+
+/* DEAR.00: los espacios de ilustración no contienen texto ni letras superpuestas. */
+.dear00-cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;max-width:900px}
+.dear00-card{padding:10px 10px 14px;position:relative;background:linear-gradient(145deg,#eee3f4,#b7a8d0 46%,#34334f);}
+.dear00-card .image-slot{height:clamp(210px,29vw,330px);background:radial-gradient(ellipse at 50% 22%,#f2e9f6 0,#c7b8d8 30%,#73718e 66%,#202b43 100%);border:1px solid #fff9;}
+.dear00-card .image-slot:before{content:"";position:absolute;inset:8px;border:1px solid #ffffff88;border-radius:8px;pointer-events:none}
+.dear00-card .image-slot:after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 12%,#ffffff20,transparent 38%);pointer-events:none}
+.card-rarity{width:max-content;margin:10px auto 3px;padding:4px 12px;border-radius:999px;font:12px Georgia,serif;letter-spacing:.18em;color:#30243b;border:1px solid #5d4c70aa;background:#ffffff70}
+.card-rarity.rarity-ur{background:linear-gradient(100deg,#f8e7bb,#e9c8ed);border-color:#9c7dba;color:#34213f;box-shadow:0 0 16px #f3d6ec88}
+.dear00-card .cardname{font-size:19px;margin:5px 0 3px}
+.dear00-card .cardmeta{font-size:9px;line-height:1.5}
+@media(max-width:700px){.dear00-cards{grid-template-columns:repeat(2,minmax(0,1fr))}.dear00-card .image-slot{height:230px}.dear00-couple{grid-column:1/-1;max-width:calc(50% - 7px);width:100%;justify-self:center}}
+@media(max-width:430px){.dear00-cards{grid-template-columns:1fr}.dear00-couple{grid-column:auto;max-width:100%}.dear00-card .image-slot{height:300px}}
+
 </style>
 </head>
 <body>
@@ -55,12 +69,23 @@ button{font:inherit;color:inherit;cursor:pointer}.shell{max-width:1120px;margin:
  <article class="work"><div class="cover photo" style="background-image:url(assets/dear00-pareja.jpg)"></div><div><span class="tag">UNIVERSO ESPECIAL</span><h3>DEAR.00</h3><p>Michael / Eve y Adam William. Un universo de ciencia ficción, vínculos y nuevos comienzos.</p><button class="linkbtn" onclick="toast('La ficha completa de DEAR.00 está en preparación.')">Descubrir más ↗</button></div></article>
  <article class="work"><div class="cover" style="background:radial-gradient(circle at 50% 25%,#f1d8e8,#8d769e 42%,#24243b 78%)"><strong>BL<br>LIBRARY</strong></div><div><span class="tag">PRÓXIMAMENTE</span><h3>Más historias</h3><p>Una biblioteca que crecerá con títulos populares y tus favoritos.</p><button class="linkbtn" onclick="toast('Añadiremos más títulos a la biblioteca.')">Ver novedades ↗</button></div></article>
 </section>
-<div class="section-head" id="coleccion"><div><h2>Galería de cartas</h2><p>Diseños de muestra · las ilustraciones oficiales se añadirán después.</p></div><span class="tag">COLECCIÓN</span></div>
-<section class="cards">
- <article class="card"><div class="cardart photo eve" style="background-image:url(assets/michael-eve.jpg)"><span class="rarity">SSR</span><i class="orn"></i></div><div class="cardname">EVE</div><div class="cardmeta">DEAR.00 · ESPER ZERO</div></article>
- <article class="card"><div class="cardart photo adam" style="background-image:url(assets/adam-william.jpg)"><span class="rarity">SSR</span><i class="orn"></i></div><div class="cardname">ADAM</div><div class="cardmeta">DEAR.00 · GUÍA</div></article>
- <article class="card"><div class="cardart photo couple-photo" style="background-image:url(assets/dear00-pareja.jpg)"><span class="rarity">UR</span><i class="orn"></i></div><div class="cardname">UN NUEVO COMIENZO</div><div class="cardmeta">DEAR.00 · EDICIÓN ESPECIAL</div></article>
- <article class="card"><div class="cardart" style="background:radial-gradient(circle at 50% 25%,#f1e7d5,#9a8aab 40%,#283148 80%)"><span class="rarity">LIMITED</span><span class="silhouette blond"></span><i class="orn"></i></div><div class="cardname">BAJO LAS ESTRELLAS</div><div class="cardmeta">CARTA DE EVENTO · CONCEPTO</div></article>
+<div class="section-head" id="coleccion"><div><h2>DEAR.00 · Colección inicial</h2><p>Tres cartas especiales · ilustraciones listas para integrar.</p></div><span class="tag">3 CARTAS</span></div>
+<section class="cards dear00-cards" aria-label="Cartas de DEAR.00">
+ <article class="card dear00-card" data-card-id="dear00-eve-ssr">
+  <div class="cardart image-slot" role="img" aria-label="Espacio reservado para la ilustración de Eve"></div>
+  <div class="card-rarity rarity-ssr">SSR</div><div class="cardname">EVE</div>
+  <div class="cardmeta">DEAR.00 · MICHAEL · ESPER ZERO</div>
+ </article>
+ <article class="card dear00-card" data-card-id="dear00-adam-ssr">
+  <div class="cardart image-slot" role="img" aria-label="Espacio reservado para la ilustración de Adam"></div>
+  <div class="card-rarity rarity-ssr">SSR</div><div class="cardname">ADAM</div>
+  <div class="cardmeta">DEAR.00 · ADAM WILLIAM · GUÍA</div>
+ </article>
+ <article class="card dear00-card dear00-couple" data-card-id="dear00-pair-ur">
+  <div class="cardart image-slot" role="img" aria-label="Espacio reservado para la ilustración conjunta de Eve y Adam"></div>
+  <div class="card-rarity rarity-ur">UR</div><div class="cardname">EVE × ADAM</div>
+  <div class="cardmeta">DEAR.00 · EDICIÓN ESPECIAL · PAREJA</div>
+ </article>
 </section>
 
 <div class="section-head" id="catalogo"><div><h2>Catálogo de cartas</h2><p>Busca obras y parejas; las ilustraciones se añadirán al aprobarse.</p></div><span class="tag">33 PAREJAS</span></div>
@@ -73,6 +98,7 @@ button{font:inherit;color:inherit;cursor:pointer}.shell{max-width:1120px;margin:
 <div class="modal-backdrop" id="catalogModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
 <div class="catalog-modal"><button class="modal-close" id="modalClose" aria-label="Cerrar">×</button><h3 id="modalTitle">Ficha de pareja</h3><p id="modalBody"></p></div></div>
 
+<p class="note">La colección DEAR.00 ya tiene tres espacios de ilustración preparados. Las imágenes se integrarán por separado cuando estén aprobadas; los nombres y rarezas son texto de la web, nunca parte de las ilustraciones. La cuenta, los puntos, las partidas y la colección real se conectarán después con el bot.</p>
 </main>
 <footer class="footer">CLUB BL ✦ Un universo donde cada historia deja huella.</footer>
 </div>
